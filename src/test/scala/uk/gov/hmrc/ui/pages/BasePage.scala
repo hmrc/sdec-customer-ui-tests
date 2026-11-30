@@ -34,6 +34,9 @@ trait BasePage extends Matchers with PageObject {
   val pageUrl: String
   val baseUrl: String = TestConfiguration.url("sdec-customer-frontend").trim
 
+  val continueButton: By = By.xpath("//button[@type='submit']")
+  val submitButtonId: By = By.id("submit-top")
+
   def assertOnPage(url: String, title: String): Unit =
     assertPage(url, title)
 
@@ -50,15 +53,18 @@ trait BasePage extends Matchers with PageObject {
 
   def selectDropdownById(id: By): Select = new Select(driver.findElement(id: By))
 
-  val submitButtonId: By = By.id("submit-top")
-
   def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
     .withTimeout(Duration.ofSeconds(5))
     .pollingEvery(Duration.ofSeconds(1))
 
-  def continue(locator: By = submitButtonId): Unit = {
-    assertLocatorPresent(locator)
-    click(locator)
+  def continue(): Unit = {
+    assertLocatorPresent(continueButton)
+    click(continueButton)
+  }
+
+  def submit(): Unit = {
+    assertLocatorPresent(submitButtonId)
+    click(submitButtonId)
   }
 
   def navigateTo(url: String): Unit =
@@ -82,6 +88,9 @@ trait BasePage extends Matchers with PageObject {
       s"Expected element with locator [$locator] to be present, but none was found"
     )
   }
+
+  def selectRadioButton(locator: By): Unit =
+    fluentWait.until(ExpectedConditions.presenceOfElementLocated(locator)).click()
 
   def webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(15))
 }

@@ -27,7 +27,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import scala.jdk.CollectionConverters.*
 
-object ThreadDetails_SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
+object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
 
   val pageTitle: String =
     "Thread details - Share Files Securely with HMRC - GOV.UK"
@@ -63,9 +63,9 @@ object ThreadDetails_SendAndRequestFilesReceivedPage extends BrowserDriver with 
     expectedReferenceNumber: String,
     expectedStatus:          String
   ): Unit = {
-    driver.findElement(customerName).getText.trim mustBe expectedName
-    driver.findElement(threadReferenceNumber).getText.split(":").last.trim mustBe expectedReferenceNumber
-    driver.findElement(statusMessage).getText.trim mustBe expectedStatus
+    getText(customerName).trim mustBe expectedName
+    getText(threadReferenceNumber).split(":").last.trim mustBe expectedReferenceNumber
+    getText(statusMessage).trim mustBe expectedStatus
   }
 
   def actualFileRequestedTimelineDate(): String =

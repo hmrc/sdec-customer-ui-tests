@@ -1,0 +1,94 @@
+/*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package uk.gov.hmrc.ui.specs
+import org.scalactic.Prettifier.default
+import org.scalatest.featurespec.AnyFeatureSpec
+import org.scalatest.matchers.must.Matchers.mustBe
+import org.scalatest.prop.TableDrivenPropertyChecks
+import uk.gov.hmrc.ui.pages.AuthWizardPage.assertOnPage
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
+import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
+import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
+
+import scala.language.postfixOps
+
+class SendAndRequestFilesReceivedSpec extends BaseSpec with TableDrivenPropertyChecks {
+
+  Feature("View thread communication details for 'file send and reply requested' on 'Thread Details Page") {
+
+    Scenario("SDEC customer can view communication details accurately on the Thread Details page", AcceptanceTests) {
+      forAll(SdecCustomerLoginData.customerLoginDetails) {
+        (customerName, customerEmailId, customerNino, threadReferenceNumber) =>
+          Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
+          AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
+
+          And("SDEC customer enters thread reference number on 'Enter the thread reference number' page")
+          assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
+          ThreadReferencePage.enterThreadReference(threadReferenceNumber)
+
+          When("SDEC customer navigates to 'Thread Details - Share Files Securely with HMRC-Gov UK' page")
+          assertOnPage(
+            SendAndRequestFilesReceivedPage.threadViewPageURL(threadReferenceNumber),
+            SendAndRequestFilesReceivedPage.pageTitle
+          )
+
+          Then("SDEC customer can view their correct identity details along with corresponding HMRC status")
+          SendAndRequestFilesReceivedPage
+            .verifyCustomerIdentityDetails(customerName, threadReferenceNumber, "HMRC is waiting for your reply.")
+
+          And("Files requested timeline instruction is displayed correctly with timeline date")
+          SendAndRequestFilesReceivedPage
+            .fileRequestedTimelineMessage() mustBe "File(s) sent and reply requested by HMRC"
+          SendAndRequestFilesReceivedPage
+            .actualFileRequestedTimelineDate() mustBe SendAndRequestFilesReceivedPage.expectedFileRequestedDateTimeFourDaysAgo
+
+          And("Files submission deadline instruction is displayed correctly with deadline date")
+          SendAndRequestFilesReceivedPage
+            .fileSubmissionDeadlineMessage() mustBe "You must provide the following by " + SendAndRequestFilesReceivedPage.expectedFilesSubmissionDeadline
+
+          And("Helper text block content is displayed correctly")
+          SendAndRequestFilesReceivedPage
+            .helperTextBoxMessageText() mustBe "If you cannot provide any or all of the file(s) requested, press Reply and select the option which applies to you."
+
+          And("Bullet list of mandatory items are displayed exactly as requested by SDEC user")
+          SendAndRequestFilesReceivedPage.bulletListItems mustBe Seq(
+            "Payslip for June 2026",
+            "Proof of address"
+          )
+
+          And("Messages are displayed exactly as entered by SDEC user")
+          SendAndRequestFilesReceivedPage
+            .message1BySDECUserText() mustBe "Please provide your payslip for June 2026 and a proof of address."
+          SendAndRequestFilesReceivedPage
+            .message2BySDECUserText() mustBe "Proof of address can include a range of documents including a recent bank or building society statement, utility bill, Council Tax bill, mortgage statement, P45 or P60, benefit entitlement letter, pension or financial statement, bank account opening letter, or a driving licence showing their current address."
+
+          And("Guideline message displayed correctly")
+          SendAndRequestFilesReceivedPage
+            .guidelineMessageText() mustBe "Any document provided should clearly show your full name and current address."
+
+          And("Attachment section displays hyperlinks for the files uploaded by SDEC user")
+          SendAndRequestFilesReceivedPage
+            .linkForAttachmentDisplayedText() mustBe "Proof of Address Guidance Sheet.docx"
+
+          And("reply button is enable for SDEC customer to click")
+          SendAndRequestFilesReceivedPage.replyButtonClickable()
+
+      }
+    }
+  }
+
+}

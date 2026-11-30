@@ -18,7 +18,7 @@ package uk.gov.hmrc.ui.specs
 
 import org.scalatest.featurespec.AnyFeatureSpec
 import uk.gov.hmrc.ui.pages.AuthWizardPage.assertOnPage
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, ThreadDetails_SendAndRequestFilesReceivedPage, ThreadReferencePage}
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 
 class ThreadRefSpec extends BaseSpec {
@@ -169,8 +169,8 @@ class ThreadRefSpec extends BaseSpec {
 
       And("user navigates to 'Thread Details - Share Files Securely with HMRC-Gov UK' page")
       assertOnPage(
-        ThreadDetails_SendAndRequestFilesReceivedPage.threadViewPageURL("KL897865432222"),
-        ThreadDetails_SendAndRequestFilesReceivedPage.pageTitle
+        SendAndRequestFilesReceivedPage.threadViewPageURL("KL897865432222"),
+        SendAndRequestFilesReceivedPage.pageTitle
       )
 
     }
