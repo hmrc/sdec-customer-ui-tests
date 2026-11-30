@@ -16,14 +16,14 @@
 
 package uk.gov.hmrc.ui.testData
 
-import org.scalatest.prop.TableFor3
+import org.scalatest.prop.TableFor4
 import org.scalatest.prop.Tables.Table
 
-object AuthTestData {
+object SdecCustomerLoginData {
 
-  val userLoginDetails: TableFor3[String, String, String] = Table(
-    ("userName", "emailAddress", "NINO"),
-    ("John Smith", "user@example.com", "WM111111D")
+  val customerLoginDetails: TableFor4[String, String, String, String] = Table(
+    ("customerName", "customerEmailId", "customerNino", "threadReferenceNumber"),
+    ("John Doe", "user@example.com", "WM111111D", "KL897865432211")
   )
 
 }
