@@ -48,6 +48,5 @@ object ProvideInformationHMRCRequestedPage extends BrowserDriver with BasePage {
 
   def assertReplyOptionErrorLinkWithCorrectAttributes(expectedText: String): Unit =
     getText(replyOptionErrorLink) mustBe expectedText
-  
 
 }
