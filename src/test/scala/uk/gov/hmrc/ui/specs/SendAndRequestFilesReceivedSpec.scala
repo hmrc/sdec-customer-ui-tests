@@ -19,7 +19,7 @@ import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.AuthWizardPage.assertOnPage
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage}
 import uk.gov.hmrc.ui.pages.{AuthWizardPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
@@ -51,18 +51,26 @@ class SendAndRequestFilesReceivedSpec extends BaseSpec with TableDrivenPropertyC
             .verifyCustomerIdentityDetails(customerName, threadReferenceNumber, "HMRC is waiting for your reply.")
 
           And("Files requested timeline instruction is displayed correctly with timeline date")
-          SendAndRequestFilesReceivedPage
-            .fileRequestedTimelineMessage() mustBe "File(s) sent and reply requested by HMRC"
-          SendAndRequestFilesReceivedPage
-            .actualFileRequestedTimelineDate() mustBe SendAndRequestFilesReceivedPage.expectedFileRequestedDateTimeFourDaysAgo
+          assertTextOnPage(
+            SendAndRequestFilesReceivedPage.filesRequestedTimelineMessage,
+            "File(s) sent and reply requested by HMRC"
+          )
+          assertTextOnPage(
+            SendAndRequestFilesReceivedPage.filesRequestedTimelineDate,
+            SendAndRequestFilesReceivedPage.expectedFileRequestedDateTimeFourDaysAgo
+          )
 
           And("Files submission deadline instruction is displayed correctly with deadline date")
-          SendAndRequestFilesReceivedPage
-            .fileSubmissionDeadlineMessage() mustBe "You must provide the following by " + SendAndRequestFilesReceivedPage.expectedFilesSubmissionDeadline
+          assertTextOnPage(
+            SendAndRequestFilesReceivedPage.filesSubmissionDeadlineMessage,
+            "You must provide the following by " + SendAndRequestFilesReceivedPage.expectedFilesSubmissionDeadline
+          )
 
           And("Helper text block content is displayed correctly")
-          SendAndRequestFilesReceivedPage
-            .helperTextBoxMessageText() mustBe "If you cannot provide any or all of the file(s) requested, press Reply and select the option which applies to you."
+          assertTextOnPage(
+            SendAndRequestFilesReceivedPage.helperTextBoxMessage,
+            "If you cannot provide any or all of the file(s) requested, press Reply and select the option which applies to you."
+          )
 
           And("Bullet list of mandatory items are displayed exactly as requested by SDEC user")
           SendAndRequestFilesReceivedPage.bulletListItems mustBe Seq(
@@ -71,22 +79,26 @@ class SendAndRequestFilesReceivedSpec extends BaseSpec with TableDrivenPropertyC
           )
 
           And("Messages are displayed exactly as entered by SDEC user")
-          SendAndRequestFilesReceivedPage
-            .message1BySDECUserText() mustBe "Please provide your payslip for June 2026 and a proof of address."
-          SendAndRequestFilesReceivedPage
-            .message2BySDECUserText() mustBe "Proof of address can include a range of documents including a recent bank or building society statement, utility bill, Council Tax bill, mortgage statement, P45 or P60, benefit entitlement letter, pension or financial statement, bank account opening letter, or a driving licence showing their current address."
+          assertTextOnPage(
+            SendAndRequestFilesReceivedPage.message1BySDECUser,
+            "Please provide your payslip for June 2026 and a proof of address."
+          )
+          assertTextOnPage(
+            SendAndRequestFilesReceivedPage.message2BySDECUser,
+            "Proof of address can include a range of documents including a recent bank or building society statement, utility bill, Council Tax bill, mortgage statement, P45 or P60, benefit entitlement letter, pension or financial statement, bank account opening letter, or a driving licence showing their current address."
+          )
 
           And("Guideline message displayed correctly")
-          SendAndRequestFilesReceivedPage
-            .guidelineMessageText() mustBe "Any document provided should clearly show your full name and current address."
+          assertTextOnPage(
+            SendAndRequestFilesReceivedPage.guidelineMessage,
+            "Any document provided should clearly show your full name and current address."
+          )
 
           And("Attachment section displays hyperlinks for the files uploaded by SDEC user")
-          SendAndRequestFilesReceivedPage
-            .linkForAttachmentDisplayedText() mustBe "Proof of Address Guidance Sheet.docx"
+          assertTextOnPage(SendAndRequestFilesReceivedPage.linkForAttachment, "Proof of Address Guidance Sheet.docx")
 
           And("reply button is enable for SDEC customer to click")
           SendAndRequestFilesReceivedPage.replyButtonClickable()
-
       }
     }
   }

@@ -40,18 +40,18 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
   private val threadReferenceNumber: By = By.cssSelector("span.govuk-caption-l")
   private val customerName:  By = By.cssSelector("#main-content .govuk-grid-column-two-thirds > h1.govuk-heading-l")
   private val statusMessage: By = By.cssSelector("#main-content .govuk-inset-text[role='status']")
-  private val filesRequestedTimelineDate:     By = By.cssSelector("#main-content .hmrc-timeline__event-meta")
-  private val filesRequestedTimelineMessage:  By = By.cssSelector(".hmrc-timeline__event-title")
-  private val filesSubmissionDeadlineDate:    By = By.cssSelector(".sdec-requested-files .govuk-body > strong")
-  private val filesSubmissionDeadlineMessage: By = By.cssSelector(".sdec-requested-files .govuk-body:first-of-type")
-  private val helperTextBoxMessage:           By = By.cssSelector(".sdec-requested-files .govuk-body:nth-of-type(2)")
-  private val message1BySDECUser:             By = By.cssSelector(".sdec-requested-files + p.govuk-body")
-  private val message2BySDECUser:             By = By.cssSelector(".sdec-requested-files + p.govuk-body + p.govuk-body")
-  private val guidelineMessage:               By =
+  val filesRequestedTimelineDate:          By = By.cssSelector("#main-content .hmrc-timeline__event-meta")
+  val filesRequestedTimelineMessage:       By = By.cssSelector(".hmrc-timeline__event-title")
+  private val filesSubmissionDeadlineDate: By = By.cssSelector(".sdec-requested-files .govuk-body > strong")
+  val filesSubmissionDeadlineMessage:      By = By.cssSelector(".sdec-requested-files .govuk-body:first-of-type")
+  val helperTextBoxMessage:                By = By.cssSelector(".sdec-requested-files .govuk-body:nth-of-type(2)")
+  val message1BySDECUser:                  By = By.cssSelector(".sdec-requested-files + p.govuk-body")
+  val message2BySDECUser:                  By = By.cssSelector(".sdec-requested-files + p.govuk-body + p.govuk-body")
+  val guidelineMessage:                    By =
     By.cssSelector(".sdec-requested-files + p.govuk-body + p.govuk-body + p.govuk-body")
 
-  private val linkForAttachment: By = By.cssSelector(".govuk-link")
-  private val replyButton:       By = By.cssSelector(".govuk-grid-column-two-thirds .govuk-button")
+  val linkForAttachment:   By = By.cssSelector(".govuk-link")
+  private val replyButton: By = By.cssSelector(".govuk-grid-column-two-thirds .govuk-button")
 
   def getThreadReferenceNumber(implicit driver: WebDriver): String = {
     val threadReferenceText: String = driver.findElement(threadReferenceNumber).getText
@@ -68,12 +68,6 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
     getText(statusMessage).trim mustBe expectedStatus
   }
 
-  def actualFileRequestedTimelineDate(): String =
-    getText(filesRequestedTimelineDate).trim
-
-  def fileRequestedTimelineMessage(): String =
-    getText(filesRequestedTimelineMessage).trim
-
   def expectedFileRequestedDateTimeFourDaysAgo: String =
     LocalDateTime.now().minusDays(5).format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' HH:mm", Locale.ENGLISH))
 
@@ -83,30 +77,12 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
   def expectedFilesSubmissionDeadline: String =
     LocalDateTime.now().plusDays(14).format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH))
 
-  def fileSubmissionDeadlineMessage(): String =
-    getText(filesSubmissionDeadlineMessage).trim
-
-  def helperTextBoxMessageText(): String =
-    getText(helperTextBoxMessage).trim
-
   def bulletListItems: Seq[String] =
     driver
       .findElements(By.cssSelector(".sdec-requested-files ul.govuk-list li"))
       .asScala
       .map(_.getText.trim)
       .toSeq
-
-  def message1BySDECUserText(): String =
-    getText(message1BySDECUser).trim
-
-  def message2BySDECUserText(): String =
-    getText(message2BySDECUser).trim
-
-  def guidelineMessageText(): String =
-    getText(guidelineMessage).trim
-
-  def linkForAttachmentDisplayedText(): String =
-    getText(linkForAttachment).trim
 
   def replyButtonEnabled: Boolean = isElementEnabled(replyButton)
 

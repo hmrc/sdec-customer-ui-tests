@@ -18,9 +18,8 @@ package uk.gov.hmrc.ui.specs
 
 import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
-import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, continue}
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, continue}
 import uk.gov.hmrc.ui.pages.{AuthWizardPage, ProvideInformationHMRCRequestedPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
@@ -60,7 +59,6 @@ class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPrope
       assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
 
       Then("SDEC customer selects 'Yes, I can provide all the information'")
-      assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
       ProvideInformationHMRCRequestedPage.iCanProvideAllTheInformation()
       continue()
     }
@@ -105,10 +103,8 @@ class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPrope
       continue()
 
       Then("Reply Option Error link is present with correct text")
-      ProvideInformationHMRCRequestedPage.replyOptionErrorTitleText() mustBe "There is a problem"
-      ProvideInformationHMRCRequestedPage.assertReplyOptionErrorLinkWithCorrectAttributes(
-        "Select an option to reply"
-      )
+      assertTextOnPage(ProvideInformationHMRCRequestedPage.replyOptionErrorTitle, "There is a problem")
+      assertTextOnPage(ProvideInformationHMRCRequestedPage.replyOptionErrorLink, "Select an option to reply")
     }
   }
 }
