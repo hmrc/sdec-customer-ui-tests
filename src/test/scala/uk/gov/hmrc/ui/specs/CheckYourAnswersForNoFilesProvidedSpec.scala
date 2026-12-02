@@ -18,10 +18,11 @@ package uk.gov.hmrc.ui.specs
 
 import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
 import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, CheckYourAnswersForNoFilesProvidedPage, ReplyOptionsPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, CanNotProvideInformationPage, CheckYourAnswersForNoFilesProvidedPage, ReplyOptionsPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 
@@ -57,7 +58,7 @@ class CheckYourAnswersForNoFilesProvidedSpec extends BaseSpec with TableDrivenPr
       AcceptanceTests
     ) {
 
-      When(
+      Given(
         "SDEC customer selects 'No, I cannot provide any of the information' on 'Can you provide the information HMRC has requested?' page"
       )
       assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
@@ -65,8 +66,13 @@ class CheckYourAnswersForNoFilesProvidedSpec extends BaseSpec with TableDrivenPr
       clickContinueButton()
 
       And("SDEC customer entered a reason for the selection on the preceding screen")
+      enterText(
+        CanNotProvideInformationPage.messageTextBox,
+        "I have lost my documents and am therefore unable to provide any of them"
+      )
+      clickContinueButton()
 
-      Then("SDEC customer navigates to 'Check your answers' page")
+      When("SDEC customer navigates to 'Check your answers' page")
       assertOnPage(CheckYourAnswersForNoFilesProvidedPage.pageUrl, CheckYourAnswersForNoFilesProvidedPage.pageTitle)
 
       And("SDEC customer can view correct reply details")
@@ -78,7 +84,7 @@ class CheckYourAnswersForNoFilesProvidedSpec extends BaseSpec with TableDrivenPr
       assertTextOnPage(CheckYourAnswersForNoFilesProvidedPage.messageToHMRCKey, "Your message to HMRC")
       assertTextOnPage(CheckYourAnswersForNoFilesProvidedPage.messageToHMRCValue, "Example message")
 
-      And("SDEC customer selects checkbox to confirm the submitted details are correct")
+      Then("SDEC customer selects checkbox to confirm the submitted details are correct")
       assertTextOnPage(
         CheckYourAnswersForNoFilesProvidedPage.declarationCheckBoxLabel,
         "I agree the information I have sent is complete and correct to the best of my knowledge and belief."
@@ -107,7 +113,11 @@ class CheckYourAnswersForNoFilesProvidedSpec extends BaseSpec with TableDrivenPr
       clickContinueButton()
 
       And("SDEC customer entered a reason for the selection on the preceding screen")
-      //
+      enterText(
+        CanNotProvideInformationPage.messageTextBox,
+        "I have lost my documents and am therefore unable to provide any of them"
+      )
+      clickContinueButton()
 
       And("SDEC customer navigates to 'Check your answers' page")
       assertOnPage(CheckYourAnswersForNoFilesProvidedPage.pageUrl, CheckYourAnswersForNoFilesProvidedPage.pageTitle)
@@ -116,10 +126,8 @@ class CheckYourAnswersForNoFilesProvidedSpec extends BaseSpec with TableDrivenPr
       CheckYourAnswersForNoFilesProvidedPage.clickSendReplyButton()
 
       Then("System displays a validation error prompting the user to accept the declaration")
-      assertTextOnPage(
-        CheckYourAnswersForNoFilesProvidedPage.validationErrorOnDeclaration,
-        "Select yes to make your declaration"
-      )
+      CheckYourAnswersForNoFilesProvidedPage
+        .validationErrorOnDeclarationBox() mustBe "Select yes to make your declaration"
 
     }
   }

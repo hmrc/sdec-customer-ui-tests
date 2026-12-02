@@ -32,15 +32,19 @@ object CheckYourAnswersForNoFilesProvidedPage extends BrowserDriver with BasePag
   val filesProvidedValue:       By = By.cssSelector(".govuk-summary-list__row:first-child .govuk-summary-list__value")
   val messageToHMRCKey:         By = By.cssSelector(".govuk-summary-list__row:nth-child(2) .govuk-summary-list__key")
   val messageToHMRCValue:       By = By.cssSelector(".govuk-summary-list__row:nth-child(2) .govuk-summary-list__value")
-  val declarationCheckBox:      By = By.cssSelector(".govuk-checkboxes__item .govuk-checkboxes__input")
-  val declarationCheckBoxLabel: By = By.cssSelector(".govuk-label govuk-checkboxes__label")
+  val declarationCheckBox:      By = By.cssSelector(".govuk-checkboxes__item >input")
+  val declarationCheckBoxLabel: By = By.cssSelector(".govuk-checkboxes__item >label")
   val sendReplyButton:          By = By.cssSelector(".govuk-button")
   val validationErrorOnDeclaration: By = By.cssSelector(".govuk-error-message")
 
-  def clickDeclarationCheckBox(): Unit =
-    fluentWait.until(ExpectedConditions.visibilityOfElementLocated(declarationCheckBox)).click()
+  def clickDeclarationCheckBox(): Unit = {
+    click(declarationCheckBox)
+  }
 
   def clickSendReplyButton(): Unit =
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(sendReplyButton)).click()
+
+  def validationErrorOnDeclarationBox(): String =
+    getText(validationErrorOnDeclaration).split("\n").last.trim
 
 }
