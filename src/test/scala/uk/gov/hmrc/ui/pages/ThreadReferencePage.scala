@@ -35,15 +35,11 @@ object ThreadReferencePage extends BasePage {
   def isThreadReferenceInputEnabled:   Boolean = isElementEnabled(threadReferenceTextFieldLocator)
   def isContinueButtonDisplayed:       Boolean = isElementDisplayed(continueButtonLocator)
   def isContinueButtonEnabled:         Boolean = isElementEnabled(continueButtonLocator)
-  def clickContinueButton():           Unit    = click(continueButtonLocator)
-  def getErrorTitleText:               String  = getText(errorTitleLocator)
-  def getDevInProgressText:            String  = getText(devInProgressTextLocator)
-  def getFirstErrorMessage:            String  = getText(firstErrorMessageLocator)
-  def getSecondErrorMessage:           String  = getText(secondErrorMessageLocator)
-  def getUrl:                          String  = getCurrentUrl
 
-  def enterThreadReference(threadReferenceNumber: String): Unit = {
-    sendKeys(threadReferenceTextFieldLocator, threadReferenceNumber)
-    clickContinueButton()
-  }
+  def getErrorTitleText:     String = getText(errorTitleLocator)
+  def getDevInProgressText:  String = getText(devInProgressTextLocator)
+  def getFirstErrorMessage:  String = getText(firstErrorMessageLocator)
+  def getSecondErrorMessage: String = getText(secondErrorMessageLocator)
+  def getUrl:                String = getCurrentUrl
+
 }

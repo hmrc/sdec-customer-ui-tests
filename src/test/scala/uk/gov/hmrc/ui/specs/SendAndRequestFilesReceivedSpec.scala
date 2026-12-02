@@ -19,7 +19,8 @@ import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage}
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
+import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
 import uk.gov.hmrc.ui.pages.{AuthWizardPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
@@ -38,7 +39,8 @@ class SendAndRequestFilesReceivedSpec extends BaseSpec with TableDrivenPropertyC
 
           And("SDEC customer enters thread reference number on 'Enter the thread reference number' page")
           assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
-          ThreadReferencePage.enterThreadReference(threadReferenceNumber)
+          enterText(ThreadReferencePage.threadReferenceTextFieldLocator, threadReferenceNumber)
+          clickContinueButton()
 
           When("SDEC customer navigates to 'Thread Details - Share Files Securely with HMRC-Gov UK' page")
           assertOnPage(

@@ -28,15 +28,14 @@ object CheckYourAnswersForNoFilesProvidedPage extends BrowserDriver with BasePag
 
   override val pageUrl: String = s"${TestConfiguration.url("sdec-customer-frontend").trim}/check-answers"
 
-  val filesProvidedKey:      By = By.cssSelector(".govuk-summary-list__row:first-child .govuk-summary-list__key")
-  val filesProvidedValue:   By = By.cssSelector(".govuk-summary-list__row:first-child .govuk-summary-list__value")
-  val messageToHMRCKey:   By = By.cssSelector(".govuk-summary-list__row:nth-child(2) .govuk-summary-list__key")
-  val messageToHMRCValue:   By = By.cssSelector(".govuk-summary-list__row:nth-child(2) .govuk-summary-list__value")
-  val declarationCheckBox:   By = By.cssSelector(".govuk-checkboxes__item .govuk-checkboxes__input")
-  val declarationCheckBoxLabel:   By = By.cssSelector(".govuk-label govuk-checkboxes__label")
-  val sendReplyButton:   By = By.cssSelector(".govuk-button")
+  val filesProvidedKey:         By = By.cssSelector(".govuk-summary-list__row:first-child .govuk-summary-list__key")
+  val filesProvidedValue:       By = By.cssSelector(".govuk-summary-list__row:first-child .govuk-summary-list__value")
+  val messageToHMRCKey:         By = By.cssSelector(".govuk-summary-list__row:nth-child(2) .govuk-summary-list__key")
+  val messageToHMRCValue:       By = By.cssSelector(".govuk-summary-list__row:nth-child(2) .govuk-summary-list__value")
+  val declarationCheckBox:      By = By.cssSelector(".govuk-checkboxes__item .govuk-checkboxes__input")
+  val declarationCheckBoxLabel: By = By.cssSelector(".govuk-label govuk-checkboxes__label")
+  val sendReplyButton:          By = By.cssSelector(".govuk-button")
   val validationErrorOnDeclaration: By = By.cssSelector(".govuk-error-message")
-
 
   def clickDeclarationCheckBox(): Unit =
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(declarationCheckBox)).click()

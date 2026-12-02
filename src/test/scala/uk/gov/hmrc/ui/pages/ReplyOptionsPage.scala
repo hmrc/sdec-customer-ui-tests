@@ -20,7 +20,7 @@ import org.openqa.selenium.By
 import uk.gov.hmrc.ui.conf.TestConfiguration
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
-object ProvideInformationHMRCRequestedPage extends BrowserDriver with BasePage {
+object ReplyOptionsPage extends BrowserDriver with BasePage {
 
   val pageTitle: String =
     "Can you provide the information HMRC has requested? - Share Files Securely with HMRC - GOV.UK"
@@ -39,7 +39,7 @@ object ProvideInformationHMRCRequestedPage extends BrowserDriver with BasePage {
   def iCanProvideSomeOfTheInformation(): Unit =
     selectRadioButton(iCanProvideSomeOfTheInformationRadioButton)
 
-  def iCanNotProvideAnyOfTheInformation(): Unit =
+  def selectICanNotProvideAnyOfTheInformation(): Unit =
     selectRadioButton(iCanNotProvideAnyOfTheInformationRadioButton)
 
 }

@@ -17,7 +17,8 @@
 package uk.gov.hmrc.ui.specs
 
 import org.scalatest.featurespec.AnyFeatureSpec
-import uk.gov.hmrc.ui.pages.AuthWizardPage.assertOnPage
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, enterText}
+import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
 import uk.gov.hmrc.ui.pages.{AuthWizardPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 
@@ -95,7 +96,8 @@ class ThreadRefSpec extends BaseSpec {
       ThreadReferencePage.isContinueButtonEnabled   shouldBe true
 
       And("the user provides invalid format thread reference number and clicks Continue")
-      ThreadReferencePage.enterThreadReference("ABCD")
+      enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD")
+      clickContinueButton()
 
       Then("the system must display an error summary at the top of the page")
       ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
@@ -130,8 +132,8 @@ class ThreadRefSpec extends BaseSpec {
       ThreadReferencePage.isContinueButtonEnabled   shouldBe true
 
       And("the user provides invalid format thread reference number and clicks Continue")
-      ThreadReferencePage.enterThreadReference("ABCD$%&cv")
-      ThreadReferencePage.clickContinueButton()
+      enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD$%&cv")
+      clickContinueButton()
 
       Then("the system must display an error summary at the top of the page")
       ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
@@ -165,7 +167,7 @@ class ThreadRefSpec extends BaseSpec {
       ThreadReferencePage.isContinueButtonEnabled   shouldBe true
 
       And("the user provides invalid format thread reference number and clicks Continue")
-      ThreadReferencePage.enterThreadReference("KL897865432222")
+      enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "KL897865432222")
 
       And("user navigates to 'Thread Details - Share Files Securely with HMRC-Gov UK' page")
       assertOnPage(

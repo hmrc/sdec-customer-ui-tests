@@ -58,7 +58,7 @@ trait BasePage extends Matchers with PageObject {
     .withTimeout(Duration.ofSeconds(5))
     .pollingEvery(Duration.ofSeconds(1))
 
-  def continue(): Unit = {
+  def clickContinueButton(): Unit = {
     assertLocatorPresent(continueButton)
     click(continueButton)
   }
@@ -100,4 +100,7 @@ trait BasePage extends Matchers with PageObject {
 
   private def getElementIfVisible(locator: By): WebElement =
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(locator))
+
+  def enterText(element: By, text: String): Unit =
+    driver.findElement(element).sendKeys(text)
 }

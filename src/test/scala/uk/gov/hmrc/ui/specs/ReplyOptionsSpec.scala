@@ -19,14 +19,15 @@ package uk.gov.hmrc.ui.specs
 import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, continue}
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, ProvideInformationHMRCRequestedPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
+import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, ReplyOptionsPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 
 import scala.language.postfixOps
 
-class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPropertyChecks {
+class ReplyOptionsSpec extends BaseSpec with TableDrivenPropertyChecks {
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -37,7 +38,8 @@ class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPrope
 
         And("SDEC customer enters thread reference number on 'Enter the thread reference number' page")
         assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
-        ThreadReferencePage.enterThreadReference(threadReferenceNumber)
+        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, threadReferenceNumber)
+        clickContinueButton()
 
         And("SDEC customer view communication details on 'Thread Details Page' and attempt to 'reply'")
         assertOnPage(
@@ -56,11 +58,11 @@ class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPrope
     ) {
 
       When("SDEC customer navigates to 'Can you provide the information HMRC has requested?' page")
-      assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
+      assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
 
       Then("SDEC customer selects 'Yes, I can provide all the information'")
-      ProvideInformationHMRCRequestedPage.iCanProvideAllTheInformation()
-      continue()
+      ReplyOptionsPage.iCanProvideAllTheInformation()
+      clickContinueButton()
     }
 
     Scenario(
@@ -69,12 +71,12 @@ class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPrope
     ) {
 
       When("SDEC customer navigates to 'Can you provide the information HMRC has requested?' page")
-      assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
+      assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
 
       Then("SDEC customer selects 'No, I can only provide some of the information'")
-      assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
-      ProvideInformationHMRCRequestedPage.iCanProvideSomeOfTheInformation()
-      continue()
+      assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
+      ReplyOptionsPage.iCanProvideSomeOfTheInformation()
+      clickContinueButton()
     }
 
     Scenario(
@@ -83,12 +85,12 @@ class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPrope
     ) {
 
       When("SDEC customer navigates to 'Can you provide the information HMRC has requested?' page")
-      assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
+      assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
 
       Then("SDEC customer selects 'No, I cannot provide any of the information'")
-      assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
-      ProvideInformationHMRCRequestedPage.iCanNotProvideAnyOfTheInformation()
-      continue()
+      assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
+      ReplyOptionsPage.selectICanNotProvideAnyOfTheInformation()
+      clickContinueButton()
     }
 
     Scenario(
@@ -97,14 +99,14 @@ class ProvideInformationHMRCRequestedSpec extends BaseSpec with TableDrivenPrope
     ) {
 
       When("SDEC customer navigates to 'Can you provide the information HMRC has requested?' page")
-      assertOnPage(ProvideInformationHMRCRequestedPage.pageUrl, ProvideInformationHMRCRequestedPage.pageTitle)
+      assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
 
       And("SDEC customer clicks continue without selecting an option")
-      continue()
+      clickContinueButton()
 
       Then("Reply Option Error link is present with correct text")
-      assertTextOnPage(ProvideInformationHMRCRequestedPage.replyOptionErrorTitle, "There is a problem")
-      assertTextOnPage(ProvideInformationHMRCRequestedPage.replyOptionErrorLink, "Select an option to reply")
+      assertTextOnPage(ReplyOptionsPage.replyOptionErrorTitle, "There is a problem")
+      assertTextOnPage(ReplyOptionsPage.replyOptionErrorLink, "Select an option to reply")
     }
   }
 }
