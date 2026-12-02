@@ -29,7 +29,7 @@ object ReplyOptionsPage extends BrowserDriver with BasePage {
 
   private val iCanProvideAllTheInformationRadioButton:      By = By.id("replyOption")
   private val iCanProvideSomeOfTheInformationRadioButton:   By = By.id("replyOption_1")
-  private val iCanNotProvideAnyOfTheInformationRadioButton: By = By.id("replyOption_2")
+  private val iCannotProvideAnyOfTheInformationRadioButton: By = By.id("replyOption_2")
   val replyOptionErrorTitle:                                By = By.cssSelector(".govuk-error-summary__title")
   val replyOptionErrorLink:                                 By = By.cssSelector("a[href='#replyOption']")
 
@@ -40,6 +40,6 @@ object ReplyOptionsPage extends BrowserDriver with BasePage {
     selectRadioButton(iCanProvideSomeOfTheInformationRadioButton)
 
   def selectICanNotProvideAnyOfTheInformation(): Unit =
-    selectRadioButton(iCanNotProvideAnyOfTheInformationRadioButton)
+    selectRadioButton(iCannotProvideAnyOfTheInformationRadioButton)
 
 }
