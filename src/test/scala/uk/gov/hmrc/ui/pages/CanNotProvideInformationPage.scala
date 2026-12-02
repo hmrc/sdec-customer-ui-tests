@@ -44,5 +44,4 @@ object CanNotProvideInformationPage extends BrowserDriver with BasePage {
   def validationErrorOnMessage(): String =
     getText(validationErrorOnMessageTextBox).split("\n").last.trim
 
-
 }

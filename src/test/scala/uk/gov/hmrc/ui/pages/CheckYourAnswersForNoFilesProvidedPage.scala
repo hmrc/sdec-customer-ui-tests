@@ -37,9 +37,8 @@ object CheckYourAnswersForNoFilesProvidedPage extends BrowserDriver with BasePag
   val sendReplyButton:          By = By.cssSelector(".govuk-button")
   val validationErrorOnDeclaration: By = By.cssSelector(".govuk-error-message")
 
-  def clickDeclarationCheckBox(): Unit = {
+  def clickDeclarationCheckBox(): Unit =
     click(declarationCheckBox)
-  }
 
   def clickSendReplyButton(): Unit =
     fluentWait.until(ExpectedConditions.visibilityOfElementLocated(sendReplyButton)).click()

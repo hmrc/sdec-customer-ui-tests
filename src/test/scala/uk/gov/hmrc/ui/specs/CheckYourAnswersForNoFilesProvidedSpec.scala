@@ -20,9 +20,9 @@ import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
+import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
 import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, CanNotProvideInformationPage, CheckYourAnswersForNoFilesProvidedPage, ReplyOptionsPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 

@@ -121,7 +121,6 @@ class CanNotProvideInformationSpec extends BaseSpec with TableDrivenPropertyChec
         "There is a problem"
       )
       CanNotProvideInformationPage.validationErrorOnMessage() mustBe "Enter a message"
-      
 
     }
   }
