@@ -26,8 +26,8 @@ object ThreadReferencePage extends BasePage {
   val threadReferenceTextFieldLocator: By = By.id("thread-reference")
   val continueButtonLocator:           By = By.xpath("//button[@type='submit']")
   val errorTitleLocator:               By = By.cssSelector("div.govuk-error-summary  div  h2")
-  val firstErrorMessageLocator:        By = By.cssSelector("div.govuk-error-summary  div  div  ul  li  a")
-  val secondErrorMessageLocator:       By = By.id("thread-reference-error")
+  val firstErrorMessageLocator:        By = By.cssSelector("div.govuk-error-summary__body a")
+  val secondErrorMessageLocator:       By = By.cssSelector("p.govuk-error-message")
   val devInProgressTextLocator:        By = By.cssSelector("div  h1")
 
   def getServiceNameText:              String  = getText(serviceNameLocator)
