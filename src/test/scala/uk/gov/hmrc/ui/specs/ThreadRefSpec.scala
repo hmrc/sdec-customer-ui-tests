@@ -61,55 +61,53 @@ class ThreadRefSpec extends BaseSpec with TableDrivenPropertyChecks {
     }
 
     Scenario("Invalid Format Thread Reference Number Validation - 'ABCD'", AcceptanceTests) {
-      forAll(SdecCustomerLoginData.customerLoginDetails) {
-        (customerName, customerEmailId, customerNino, _) =>
-          Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
-          AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
+      forAll(SdecCustomerLoginData.customerLoginDetails) { (customerName, customerEmailId, customerNino, _) =>
+        Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
+        AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
-          When("SDEC customer navigates to 'Enter the thread reference number' page")
-          assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
+        When("SDEC customer navigates to 'Enter the thread reference number' page")
+        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
 
-          When("the user provides invalid format thread reference number and clicks Continue")
-          enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD")
-          clickContinueButton()
+        When("the user provides invalid format thread reference number and clicks Continue")
+        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD")
+        clickContinueButton()
 
-          Then("System displays an error summary at the top of the page")
-          ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
+        Then("System displays an error summary at the top of the page")
+        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
 
-          And(
-            "System displays the error message - Enter a valid thread reference number"
-          )
-          ThreadReferencePage.getFirstErrorMessage shouldBe
-            "Enter a valid thread reference number"
-          ThreadReferencePage.getSecondErrorMessage should include
+        And(
+          "System displays the error message - Enter a valid thread reference number"
+        )
+        ThreadReferencePage.getFirstErrorMessage shouldBe
           "Enter a valid thread reference number"
+        ThreadReferencePage.getSecondErrorMessage should include
+        "Enter a valid thread reference number"
       }
 
     }
 
     Scenario("Invalid Format Thread Reference Number Validation- 'BCD$%&cv'", AcceptanceTests) {
-      forAll(SdecCustomerLoginData.customerLoginDetails) {
-        (customerName, customerEmailId, customerNino, _) =>
-          Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
-          AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
+      forAll(SdecCustomerLoginData.customerLoginDetails) { (customerName, customerEmailId, customerNino, _) =>
+        Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
+        AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
-          When("SDEC customer navigates to 'Enter the thread reference number' page")
-          assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
+        When("SDEC customer navigates to 'Enter the thread reference number' page")
+        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
 
-          When("the user provides invalid format thread reference number and clicks Continue")
-          enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD$%&cv")
-          clickContinueButton()
+        When("the user provides invalid format thread reference number and clicks Continue")
+        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD$%&cv")
+        clickContinueButton()
 
-          Then("System displays an error summary at the top of the page")
-          ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
+        Then("System displays an error summary at the top of the page")
+        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
 
-          And(
-            "System displays the error message - Enter a valid thread reference number"
-          )
-          ThreadReferencePage.getFirstErrorMessage shouldBe
-            "Enter a valid thread reference number"
-          ThreadReferencePage.getSecondErrorMessage should include
+        And(
+          "System displays the error message - Enter a valid thread reference number"
+        )
+        ThreadReferencePage.getFirstErrorMessage shouldBe
           "Enter a valid thread reference number"
+        ThreadReferencePage.getSecondErrorMessage should include
+        "Enter a valid thread reference number"
       }
 
     }
