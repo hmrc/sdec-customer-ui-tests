@@ -69,7 +69,7 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
   }
 
   def expectedFileRequestedDateTimeFourDaysAgo: String =
-    LocalDateTime.now().minusDays(5).format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' HH:mm", Locale.ENGLISH))
+    LocalDateTime.now().minusDays(5).format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' H:mm", Locale.ENGLISH))
 
   def actualFilesSubmissionDeadlineDate(): String =
     getText(filesSubmissionDeadlineDate).trim
