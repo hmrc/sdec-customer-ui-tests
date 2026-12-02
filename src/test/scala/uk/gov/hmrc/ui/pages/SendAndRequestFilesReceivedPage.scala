@@ -25,7 +25,6 @@ import uk.gov.hmrc.ui.driver.BrowserDriver
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import scala.jdk.CollectionConverters.*
 
 object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
 
@@ -52,11 +51,7 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
 
   val linkForAttachment:   By = By.cssSelector(".govuk-link")
   private val replyButton: By = By.cssSelector(".govuk-grid-column-two-thirds .govuk-button")
-
-  /*  def getThreadReferenceNumber: String = {
-    val threadReferenceText: String = getText(threadReferenceNumber)
-    threadReferenceText.replace("Thread reference number:", "").trim*/
-  // }
+  val listOfBulletItems:   By = By.cssSelector(".sdec-requested-files ul.govuk-list li")
 
   def verifyCustomerIdentityDetails(
     expectedName:            String,
@@ -76,13 +71,6 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
 
   def expectedFilesSubmissionDeadline: String =
     LocalDateTime.now().plusDays(14).format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH))
-
-  def bulletListItems: Seq[String] =
-    driver
-      .findElements(By.cssSelector(".sdec-requested-files ul.govuk-list li"))
-      .asScala
-      .map(_.getText.trim)
-      .toSeq
 
   def replyButtonEnabled: Boolean = isElementEnabled(replyButton)
 

@@ -103,4 +103,11 @@ trait BasePage extends Matchers with PageObject {
 
   def enterText(element: By, text: String): Unit =
     driver.findElement(element).sendKeys(text)
+
+  def getListOfBulletItems(selector: By): Seq[String] =
+    driver
+      .findElements(selector)
+      .asScala
+      .map(_.getText.trim)
+      .toSeq
 }

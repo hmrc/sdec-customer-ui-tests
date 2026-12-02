@@ -21,7 +21,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
-import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText, getListOfBulletItems}
 import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
@@ -76,7 +76,7 @@ class CanNotProvideInformationSpec extends BaseSpec with TableDrivenPropertyChec
         CanNotProvideInformationPage.filesRequestedBanner,
         "HMRC asked for the following file(s):"
       )
-      CanNotProvideInformationPage.bulletListOfFiles mustBe Seq(
+      getListOfBulletItems(CanNotProvideInformationPage.listOfBulletItems) mustBe Seq(
         "Proof of address",
         "Completed lamp tax form"
       )

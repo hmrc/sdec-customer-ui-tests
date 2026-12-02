@@ -19,7 +19,7 @@ import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
-import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText, getListOfBulletItems}
 import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
 import uk.gov.hmrc.ui.pages.{AuthWizardPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
@@ -75,7 +75,7 @@ class SendAndRequestFilesReceivedSpec extends BaseSpec with TableDrivenPropertyC
           )
 
           And("Bullet list of mandatory items are displayed exactly as requested by SDEC user")
-          SendAndRequestFilesReceivedPage.bulletListItems mustBe Seq(
+          getListOfBulletItems(SendAndRequestFilesReceivedPage.listOfBulletItems) mustBe Seq(
             "Payslip for June 2026",
             "Proof of address"
           )

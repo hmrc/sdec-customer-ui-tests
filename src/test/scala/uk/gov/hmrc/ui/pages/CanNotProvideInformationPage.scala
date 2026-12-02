@@ -20,8 +20,6 @@ import org.openqa.selenium.By
 import uk.gov.hmrc.ui.conf.TestConfiguration
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
-import scala.collection.JavaConverters.asScalaBufferConverter
-
 object CanNotProvideInformationPage extends BrowserDriver with BasePage {
 
   val pageTitle: String =
@@ -33,13 +31,7 @@ object CanNotProvideInformationPage extends BrowserDriver with BasePage {
   val filesRequestedBanner:            By = By.cssSelector(".sdec-files-requested-banner h2")
   val validationErrorOnMessageTextBox: By = By.cssSelector("p.govuk-error-message")
   val validationErrorTitle:            By = By.cssSelector(".govuk-error-summary h2.govuk-error-summary__title")
-
-  def bulletListOfFiles: Seq[String] =
-    driver
-      .findElements(By.cssSelector(".sdec-files-requested-banner__details ul li"))
-      .asScala
-      .map(_.getText.trim)
-      .toSeq
+  val listOfBulletItems:               By = By.cssSelector(".sdec-files-requested-banner__details ul li")
 
   def validationErrorOnMessage(): String =
     getText(validationErrorOnMessageTextBox).split("\n").last.trim
