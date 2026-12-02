@@ -17,7 +17,6 @@
 package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
-import org.openqa.selenium.support.ui.ExpectedConditions
 import uk.gov.hmrc.ui.conf.TestConfiguration
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
@@ -41,7 +40,7 @@ object CheckYourAnswersForNoFilesProvidedPage extends BrowserDriver with BasePag
     click(declarationCheckBox)
 
   def clickSendReplyButton(): Unit =
-    fluentWait.until(ExpectedConditions.visibilityOfElementLocated(sendReplyButton)).click()
+    click(sendReplyButton)
 
   def validationErrorOnDeclarationBox(): String =
     getText(validationErrorOnDeclaration).split("\n").last.trim

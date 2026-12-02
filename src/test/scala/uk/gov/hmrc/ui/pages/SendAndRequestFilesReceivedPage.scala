@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.ui.pages
 
-import org.openqa.selenium.{By, WebDriver}
+import org.openqa.selenium.By
 import org.scalactic.Prettifier.default
 import org.scalatest.matchers.must.Matchers.mustBe
 import uk.gov.hmrc.ui.conf.TestConfiguration
@@ -53,10 +53,10 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
   val linkForAttachment:   By = By.cssSelector(".govuk-link")
   private val replyButton: By = By.cssSelector(".govuk-grid-column-two-thirds .govuk-button")
 
-  def getThreadReferenceNumber(implicit driver: WebDriver): String = {
-    val threadReferenceText: String = driver.findElement(threadReferenceNumber).getText
-    threadReferenceText.replace("Thread reference number:", "").trim
-  }
+  /*  def getThreadReferenceNumber: String = {
+    val threadReferenceText: String = getText(threadReferenceNumber)
+    threadReferenceText.replace("Thread reference number:", "").trim*/
+  // }
 
   def verifyCustomerIdentityDetails(
     expectedName:            String,
@@ -69,7 +69,7 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
   }
 
   def expectedFileRequestedDateTimeFourDaysAgo: String =
-    LocalDateTime.now().minusDays(5).format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' H:mm", Locale.ENGLISH))
+    LocalDateTime.now().minusDays(5).format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' HH:mm", Locale.ENGLISH))
 
   def actualFilesSubmissionDeadlineDate(): String =
     getText(filesSubmissionDeadlineDate).trim
