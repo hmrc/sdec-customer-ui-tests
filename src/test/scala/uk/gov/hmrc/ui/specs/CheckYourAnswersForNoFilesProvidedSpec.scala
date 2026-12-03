@@ -62,7 +62,7 @@ class CheckYourAnswersForNoFilesProvidedSpec extends BaseSpec with TableDrivenPr
         "SDEC customer selects 'No, I cannot provide any of the information' on 'Can you provide the information HMRC has requested?' page"
       )
       assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
-      ReplyOptionsPage.selectICanNotProvideAnyOfTheInformation()
+      ReplyOptionsPage.selectICannotProvideAnyOfTheInformation()
       clickContinueButton()
 
       And("SDEC customer entered a reason for the selection on the preceding screen")
@@ -109,7 +109,7 @@ class CheckYourAnswersForNoFilesProvidedSpec extends BaseSpec with TableDrivenPr
         "SDEC customer selects 'No, I cannot provide any of the information' on 'Can you provide the information HMRC has requested?' page"
       )
       assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
-      ReplyOptionsPage.selectICanNotProvideAnyOfTheInformation()
+      ReplyOptionsPage.selectICannotProvideAnyOfTheInformation()
       clickContinueButton()
 
       And("SDEC customer entered a reason for the selection on the preceding screen")

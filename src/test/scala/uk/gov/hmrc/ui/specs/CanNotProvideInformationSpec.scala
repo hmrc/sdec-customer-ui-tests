@@ -62,7 +62,7 @@ class CanNotProvideInformationSpec extends BaseSpec with TableDrivenPropertyChec
         "SDEC customer selects 'No, I cannot provide any of the information' on 'Can you provide the information HMRC has requested?' page"
       )
       assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
-      ReplyOptionsPage.selectICanNotProvideAnyOfTheInformation()
+      ReplyOptionsPage.selectICannotProvideAnyOfTheInformation()
       clickContinueButton()
 
       And(
@@ -101,7 +101,7 @@ class CanNotProvideInformationSpec extends BaseSpec with TableDrivenPropertyChec
         "SDEC customer selects 'No, I cannot provide any of the information' on 'Can you provide the information HMRC has requested?' page"
       )
       assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
-      ReplyOptionsPage.selectICanNotProvideAnyOfTheInformation()
+      ReplyOptionsPage.selectICannotProvideAnyOfTheInformation()
       clickContinueButton()
 
       And(

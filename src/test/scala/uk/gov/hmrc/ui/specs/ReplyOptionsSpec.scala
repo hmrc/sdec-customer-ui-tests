@@ -89,7 +89,7 @@ class ReplyOptionsSpec extends BaseSpec with TableDrivenPropertyChecks {
 
       Then("SDEC customer selects 'No, I cannot provide any of the information'")
       assertOnPage(ReplyOptionsPage.pageUrl, ReplyOptionsPage.pageTitle)
-      ReplyOptionsPage.selectICanNotProvideAnyOfTheInformation()
+      ReplyOptionsPage.selectICannotProvideAnyOfTheInformation()
       clickContinueButton()
     }
 

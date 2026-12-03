@@ -39,7 +39,7 @@ object ReplyOptionsPage extends BrowserDriver with BasePage {
   def iCanProvideSomeOfTheInformation(): Unit =
     selectRadioButton(iCanProvideSomeOfTheInformationRadioButton)
 
-  def selectICanNotProvideAnyOfTheInformation(): Unit =
+  def selectICannotProvideAnyOfTheInformation(): Unit =
     selectRadioButton(iCannotProvideAnyOfTheInformationRadioButton)
 
 }
