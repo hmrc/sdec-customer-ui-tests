@@ -17,11 +17,10 @@
 package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
-import org.scalatest.matchers.must.Matchers.mustBe
 import uk.gov.hmrc.ui.conf.TestConfiguration
 import uk.gov.hmrc.ui.driver.BrowserDriver
 
-object ProvideInformationHMRCRequestedPage extends BrowserDriver with BasePage {
+object ReplyOptionsPage extends BrowserDriver with BasePage {
 
   val pageTitle: String =
     "Can you provide the information HMRC has requested? - Share Files Securely with HMRC - GOV.UK"
@@ -30,9 +29,9 @@ object ProvideInformationHMRCRequestedPage extends BrowserDriver with BasePage {
 
   private val iCanProvideAllTheInformationRadioButton:      By = By.id("replyOption")
   private val iCanProvideSomeOfTheInformationRadioButton:   By = By.id("replyOption_1")
-  private val iCanNotProvideAnyOfTheInformationRadioButton: By = By.id("replyOption_2")
-  private val replyOptionErrorTitle:                        By = By.cssSelector(".govuk-error-summary__title")
-  private val replyOptionErrorLink:                         By = By.cssSelector("a[href='#replyOption']")
+  private val iCannotProvideAnyOfTheInformationRadioButton: By = By.id("replyOption_2")
+  val replyOptionErrorTitle:                                By = By.cssSelector(".govuk-error-summary__title")
+  val replyOptionErrorLink:                                 By = By.cssSelector("a[href='#replyOption']")
 
   def iCanProvideAllTheInformation(): Unit =
     selectRadioButton(iCanProvideAllTheInformationRadioButton)
@@ -40,13 +39,7 @@ object ProvideInformationHMRCRequestedPage extends BrowserDriver with BasePage {
   def iCanProvideSomeOfTheInformation(): Unit =
     selectRadioButton(iCanProvideSomeOfTheInformationRadioButton)
 
-  def iCanNotProvideAnyOfTheInformation(): Unit =
-    selectRadioButton(iCanNotProvideAnyOfTheInformationRadioButton)
-
-  def replyOptionErrorTitleText(): String =
-    getText(replyOptionErrorTitle).trim
-
-  def assertReplyOptionErrorLinkWithCorrectAttributes(expectedText: String): Unit =
-    getText(replyOptionErrorLink) mustBe expectedText
+  def selectICannotProvideAnyOfTheInformation(): Unit =
+    selectRadioButton(iCannotProvideAnyOfTheInformationRadioButton)
 
 }

@@ -19,6 +19,7 @@ package uk.gov.hmrc.ui.pages
 import org.openqa.selenium.By
 import org.openqa.selenium.support.ui.{ExpectedConditions, FluentWait, Select, Wait, WebDriverWait}
 import org.openqa.selenium.{WebDriver, WebElement}
+import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.matchers.should.Matchers
 import uk.gov.hmrc.selenium.component.PageObject
 import uk.gov.hmrc.selenium.webdriver.Driver
@@ -57,7 +58,7 @@ trait BasePage extends Matchers with PageObject {
     .withTimeout(Duration.ofSeconds(5))
     .pollingEvery(Duration.ofSeconds(1))
 
-  def continue(): Unit = {
+  def clickContinueButton(): Unit = {
     assertLocatorPresent(continueButton)
     click(continueButton)
   }
@@ -93,4 +94,20 @@ trait BasePage extends Matchers with PageObject {
     fluentWait.until(ExpectedConditions.presenceOfElementLocated(locator)).click()
 
   def webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(15))
+
+  def assertTextOnPage(locator: By, text: String): Unit =
+    getElementIfVisible(locator).getText mustBe text
+
+  private def getElementIfVisible(locator: By): WebElement =
+    fluentWait.until(ExpectedConditions.visibilityOfElementLocated(locator))
+
+  def enterText(element: By, text: String): Unit =
+    driver.findElement(element).sendKeys(text)
+
+  def getListOfBulletItems(selector: By): Seq[String] =
+    driver
+      .findElements(selector)
+      .asScala
+      .map(_.getText.trim)
+      .toSeq
 }

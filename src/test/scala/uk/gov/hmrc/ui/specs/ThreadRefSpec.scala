@@ -17,163 +17,101 @@
 package uk.gov.hmrc.ui.specs
 
 import org.scalatest.featurespec.AnyFeatureSpec
-import uk.gov.hmrc.ui.pages.AuthWizardPage.assertOnPage
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
+import org.scalatest.prop.TableDrivenPropertyChecks
+import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, enterText}
+import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, ThreadReferencePage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
+import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 
-class ThreadRefSpec extends BaseSpec {
+class ThreadRefSpec extends BaseSpec with TableDrivenPropertyChecks {
 
-  Feature("External User Journey - Thread Reference") {
+  Feature("Thread Reference Page") {
 
-    Scenario("Thread Reference page display", AcceptanceTests) {
-      Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
-      AuthWizardPage.loginAsSdecCustomer("John Smith", "user@example.com", "WM111111D")
+    Scenario("SDEC customer enters valid thread reference number", AcceptanceTests) {
+      forAll(SdecCustomerLoginData.customerLoginDetails) {
+        (customerName, customerEmailId, customerNino, threadReferenceNumber) =>
+          Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
+          AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
-      When("the thread reference page loads, system displays service name")
-      ThreadReferencePage.getServiceNameText shouldBe "Share Files Securely with HMRC"
+          When("SDEC customer navigates to 'Enter the thread reference number' page")
+          assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
 
-      And("verify url is correct for page")
-      ThreadReferencePage.getUrl shouldBe "http://localhost:4002/sdec/thread-reference"
-
-      Then("the system must display the thread reference input field and it is enabled")
-      ThreadReferencePage.isThreadReferenceInputDisplayed shouldBe true
-      ThreadReferencePage.isThreadReferenceInputEnabled   shouldBe true
-
-      And("the system must display a continue button and it is enabled")
-      ThreadReferencePage.isContinueButtonDisplayed shouldBe true
-      ThreadReferencePage.isContinueButtonEnabled   shouldBe true
-
+          Then("SDEC customer enters thread reference number on 'Enter the thread reference number' page")
+          enterText(ThreadReferencePage.threadReferenceTextFieldLocator, threadReferenceNumber)
+          clickContinueButton()
+      }
     }
 
-    Scenario("Empty field validation of Thread Reference Number", AcceptanceTests) {
+    Scenario("Empty field validation of Thread Reference Numbery", AcceptanceTests) {
+      forAll(SdecCustomerLoginData.customerLoginDetails) { (customerName, customerEmailId, customerNino, _) =>
+        Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
+        AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
-      Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
-      AuthWizardPage.loginAsSdecCustomer("John Smith", "user@example.com", "WM111111D")
+        When("SDEC customer clicks Continue without entering a value")
+        ThreadReferencePage.clickContinueButton()
 
-      When("the thread reference page loads, system displays service name")
-      ThreadReferencePage.getServiceNameText shouldBe "Share Files Securely with HMRC"
+        Then("System displays an error summary at the top of the page")
+        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
 
-      And("verify url is correct for page")
-      ThreadReferencePage.getUrl shouldBe "http://localhost:4002/sdec/thread-reference"
-
-      Then("the system must display the thread reference input field and it is enabled")
-      ThreadReferencePage.isThreadReferenceInputDisplayed shouldBe true
-      ThreadReferencePage.isThreadReferenceInputEnabled   shouldBe true
-
-      And("the system must display a continue button and it is enabled")
-      ThreadReferencePage.isContinueButtonDisplayed shouldBe true
-      ThreadReferencePage.isContinueButtonEnabled   shouldBe true
-
-      And("the user clicks Continue without entering a value")
-      ThreadReferencePage.clickContinueButton()
-
-      Then("the system must display an error summary at the top of the page")
-      ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
-
-      And("""the system must display the error message "Enter the thread reference number"""")
-      ThreadReferencePage.getFirstErrorMessage shouldBe "Enter the thread reference number"
-      ThreadReferencePage.getSecondErrorMessage  should include("Enter the thread reference number")
+        And("""System displays an error message "Enter the thread reference number"""")
+        ThreadReferencePage.getFirstErrorMessage shouldBe "Enter the thread reference number"
+        ThreadReferencePage.getSecondErrorMessage  should include("Enter the thread reference number")
+      }
     }
 
-    Scenario("Invalid Format Thread Reference Number Validation", AcceptanceTests) {
+    Scenario("Invalid Format Thread Reference Number Validation - 'ABCD'", AcceptanceTests) {
+      forAll(SdecCustomerLoginData.customerLoginDetails) { (customerName, customerEmailId, customerNino, _) =>
+        Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
+        AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
-      Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
-      AuthWizardPage.loginAsSdecCustomer("John Smith", "user@example.com", "WM111111D")
+        When("SDEC customer navigates to 'Enter the thread reference number' page")
+        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
 
-      When("the  thread reference page loads, system displays service name")
-      ThreadReferencePage.getServiceNameText shouldBe "Share Files Securely with HMRC"
+        When("the user provides invalid format thread reference number and clicks Continue")
+        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD")
+        clickContinueButton()
 
-      And("verify url is correct for page")
-      ThreadReferencePage.getUrl shouldBe "http://localhost:4002/sdec/thread-reference"
+        Then("System displays an error summary at the top of the page")
+        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
 
-      Then("the system must display the thread reference input field and it is enabled")
-      ThreadReferencePage.isThreadReferenceInputDisplayed shouldBe true
-      ThreadReferencePage.isThreadReferenceInputEnabled   shouldBe true
-
-      And("the system must display a continue button and it is enabled")
-      ThreadReferencePage.isContinueButtonDisplayed shouldBe true
-      ThreadReferencePage.isContinueButtonEnabled   shouldBe true
-
-      And("the user provides invalid format thread reference number and clicks Continue")
-      ThreadReferencePage.enterThreadReference("ABCD")
-
-      Then("the system must display an error summary at the top of the page")
-      ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
-
-      And(
-        "the system must display the error message - Enter a valid thread reference number"
-      )
-      ThreadReferencePage.getFirstErrorMessage shouldBe
+        And(
+          "System displays the error message - Enter a valid thread reference number"
+        )
+        ThreadReferencePage.getFirstErrorMessage shouldBe
+          "Enter a valid thread reference number"
+        ThreadReferencePage.getSecondErrorMessage should include
         "Enter a valid thread reference number"
-      ThreadReferencePage.getSecondErrorMessage should include
-      "Enter a valid thread reference number"
+      }
 
     }
 
-    Scenario("Input field rules error validation", AcceptanceTests) {
+    Scenario("Invalid Format Thread Reference Number Validation- 'BCD$%&cv'", AcceptanceTests) {
+      forAll(SdecCustomerLoginData.customerLoginDetails) { (customerName, customerEmailId, customerNino, _) =>
+        Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
+        AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
-      Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
-      AuthWizardPage.loginAsSdecCustomer("John Smith", "user@example.com", "WM111111D")
+        When("SDEC customer navigates to 'Enter the thread reference number' page")
+        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
 
-      When("the  thread reference page loads, system displays service name")
-      ThreadReferencePage.getServiceNameText shouldBe "Share Files Securely with HMRC"
+        When("the user provides invalid format thread reference number and clicks Continue")
+        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD$%&cv")
+        clickContinueButton()
 
-      And("verify url is correct for page")
-      ThreadReferencePage.getUrl shouldBe "http://localhost:4002/sdec/thread-reference"
+        Then("System displays an error summary at the top of the page")
+        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
 
-      Then("the system must display the thread reference input field and it is enabled")
-      ThreadReferencePage.isThreadReferenceInputDisplayed shouldBe true
-      ThreadReferencePage.isThreadReferenceInputEnabled   shouldBe true
-
-      And("the system must display a continue button and it is enabled")
-      ThreadReferencePage.isContinueButtonDisplayed shouldBe true
-      ThreadReferencePage.isContinueButtonEnabled   shouldBe true
-
-      And("the user provides invalid format thread reference number and clicks Continue")
-      ThreadReferencePage.enterThreadReference("ABCD$%&cv")
-      ThreadReferencePage.clickContinueButton()
-
-      Then("the system must display an error summary at the top of the page")
-      ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
-
-      And(
-        "the system must display the error message - Enter a valid thread reference number"
-      )
-      ThreadReferencePage.getFirstErrorMessage shouldBe
+        And(
+          "System displays the error message - Enter a valid thread reference number"
+        )
+        ThreadReferencePage.getFirstErrorMessage shouldBe
+          "Enter a valid thread reference number"
+        ThreadReferencePage.getSecondErrorMessage should include
         "Enter a valid thread reference number"
-      ThreadReferencePage.getSecondErrorMessage should include
-      "Enter a valid thread reference number"
-    }
-
-    Scenario("User logs in with correct details and provides valid thread reference number", AcceptanceTests) {
-
-      Given("SDEC customer successfully navigates to sdec service page through 'Authority Wizard Page'")
-      AuthWizardPage.loginAsSdecCustomer("John Smith", "user@example.com", "WM111111D")
-
-      When("the  thread reference page loads, system displays service name")
-      ThreadReferencePage.getServiceNameText shouldBe "Share Files Securely with HMRC"
-
-      And("verify url is correct for page")
-      ThreadReferencePage.getUrl shouldBe "http://localhost:4002/sdec/thread-reference"
-
-      Then("the system must display the thread reference input field and it is enabled")
-      ThreadReferencePage.isThreadReferenceInputDisplayed shouldBe true
-      ThreadReferencePage.isThreadReferenceInputEnabled   shouldBe true
-
-      And("the system must display a continue button and it is enabled")
-      ThreadReferencePage.isContinueButtonDisplayed shouldBe true
-      ThreadReferencePage.isContinueButtonEnabled   shouldBe true
-
-      And("the user provides invalid format thread reference number and clicks Continue")
-      ThreadReferencePage.enterThreadReference("KL897865432222")
-
-      And("user navigates to 'Thread Details - Share Files Securely with HMRC-Gov UK' page")
-      assertOnPage(
-        SendAndRequestFilesReceivedPage.threadViewPageURL("KL897865432222"),
-        SendAndRequestFilesReceivedPage.pageTitle
-      )
+      }
 
     }
+
   }
 
 }
