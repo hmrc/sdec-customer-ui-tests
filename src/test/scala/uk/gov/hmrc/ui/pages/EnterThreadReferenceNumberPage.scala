@@ -18,7 +18,7 @@ package uk.gov.hmrc.ui.pages
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.conf.TestConfiguration
 
-object ThreadReferencePage extends BasePage {
+object EnterThreadReferenceNumberPage extends BasePage {
   override val pageUrl: String = s"${TestConfiguration.url("sdec-customer-frontend").trim}/thread-reference"
   val pageTitle:        String = "Enter the thread reference number - Share Files Securely with HMRC - GOV.UK"
 

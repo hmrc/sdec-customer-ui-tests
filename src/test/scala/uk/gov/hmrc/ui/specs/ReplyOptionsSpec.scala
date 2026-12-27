@@ -20,8 +20,9 @@ import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
-import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, ReplyOptionsPage, SendAndRequestFilesReceivedPage, ThreadReferencePage}
+import uk.gov.hmrc.ui.pages.EnterThreadReferenceNumberPage.clickContinueButton
+import uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested.NoInformationProvided_InitialThreadViewPage
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, EnterThreadReferenceNumberPage, ReplyOptionsPage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 
@@ -37,16 +38,16 @@ class ReplyOptionsSpec extends BaseSpec with TableDrivenPropertyChecks {
         AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
         And("SDEC customer enters thread reference number on 'Enter the thread reference number' page")
-        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
-        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, threadReferenceNumber)
+        assertOnPage(EnterThreadReferenceNumberPage.pageUrl, EnterThreadReferenceNumberPage.pageTitle)
+        enterText(EnterThreadReferenceNumberPage.threadReferenceTextFieldLocator, threadReferenceNumber)
         clickContinueButton()
 
         And("SDEC customer view communication details on 'Thread Details Page' and attempt to 'reply'")
         assertOnPage(
-          SendAndRequestFilesReceivedPage.threadViewPageURL(threadReferenceNumber),
-          SendAndRequestFilesReceivedPage.pageTitle
+          NoInformationProvided_InitialThreadViewPage.threadViewPageURL(threadReferenceNumber),
+          NoInformationProvided_InitialThreadViewPage.pageTitle
         )
-        SendAndRequestFilesReceivedPage.replyButtonClickable()
+        NoInformationProvided_InitialThreadViewPage.clickReplyButton()
 
     }
   }

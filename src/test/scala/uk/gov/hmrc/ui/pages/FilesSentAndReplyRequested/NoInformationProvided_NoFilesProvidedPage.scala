@@ -14,13 +14,14 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.conf.TestConfiguration
 import uk.gov.hmrc.ui.driver.BrowserDriver
+import uk.gov.hmrc.ui.pages.BasePage
 
-object CanNotProvideInformationPage extends BrowserDriver with BasePage {
+object NoInformationProvided_NoFilesProvidedPage extends BrowserDriver with BasePage {
 
   val pageTitle: String =
     "Tell us why you can’t provide the files HMRC has asked for - Share Files Securely with HMRC - GOV.UK"

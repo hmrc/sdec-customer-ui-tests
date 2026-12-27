@@ -14,19 +14,20 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested
 
 import org.openqa.selenium.By
 import org.scalactic.Prettifier.default
 import org.scalatest.matchers.must.Matchers.mustBe
 import uk.gov.hmrc.ui.conf.TestConfiguration
 import uk.gov.hmrc.ui.driver.BrowserDriver
+import uk.gov.hmrc.ui.pages.BasePage
 
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
+object NoInformationProvided_InitialThreadViewPage extends BrowserDriver with BasePage {
 
   val pageTitle: String =
     "Thread details - Share Files Securely with HMRC - GOV.UK"
@@ -74,6 +75,6 @@ object SendAndRequestFilesReceivedPage extends BrowserDriver with BasePage {
 
   def replyButtonEnabled: Boolean = isElementEnabled(replyButton)
 
-  def replyButtonClickable(): Unit =
+  def clickReplyButton(): Unit =
     click(replyButton)
 }

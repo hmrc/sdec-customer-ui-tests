@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.specs
+package uk.gov.hmrc.ui.specs.ReplyOptionsForFilesSentAndReplyRequested
 
 import org.scalactic.Prettifier.default
 import org.scalatest.featurespec.AnyFeatureSpec
@@ -22,13 +22,15 @@ import org.scalatest.matchers.must.Matchers.mustBe
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText, getListOfBulletItems}
-import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
+import uk.gov.hmrc.ui.pages.EnterThreadReferenceNumberPage.clickContinueButton
+import uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested.{NoInformationProvided_CheckYourAnswersPage, NoInformationProvided_InitialThreadViewPage, NoInformationProvided_NoFilesProvidedPage}
+import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 
 import scala.language.postfixOps
 
-class SendAndRequestFiles_NoFilesProvidedSpec extends BaseSpec with TableDrivenPropertyChecks {
+class NoInformationProvidedSpec extends BaseSpec with TableDrivenPropertyChecks {
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -38,77 +40,81 @@ class SendAndRequestFiles_NoFilesProvidedSpec extends BaseSpec with TableDrivenP
         AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
         And("SDEC customer enters thread reference number on 'Enter the thread reference number' page")
-        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
-        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, threadReferenceNumber)
+        assertOnPage(EnterThreadReferenceNumberPage.pageUrl, EnterThreadReferenceNumberPage.pageTitle)
+        enterText(EnterThreadReferenceNumberPage.threadReferenceTextFieldLocator, threadReferenceNumber)
         clickContinueButton()
 
         When(
           "SDEC customer view 'Files sent and reply requested' communication details on 'Initial Thread View Page' and attempt to 'reply'"
         )
         assertOnPage(
-          SendAndRequestFilesReceivedPage.threadViewPageURL(threadReferenceNumber),
-          SendAndRequestFilesReceivedPage.pageTitle
+          NoInformationProvided_InitialThreadViewPage.threadViewPageURL(threadReferenceNumber),
+          NoInformationProvided_InitialThreadViewPage.pageTitle
         )
 
         Then("SDEC customer can view their correct identity details along with corresponding HMRC status")
-        SendAndRequestFilesReceivedPage
+        NoInformationProvided_InitialThreadViewPage
           .verifyCustomerIdentityDetails(customerName, threadReferenceNumber, "HMRC is waiting for your reply.")
 
         And("Files requested timeline instruction is displayed correctly with timeline date")
         assertTextOnPage(
-          SendAndRequestFilesReceivedPage.filesRequestedTimelineMessage,
+          NoInformationProvided_InitialThreadViewPage.filesRequestedTimelineMessage,
           "File(s) sent and reply requested by HMRC"
         )
         assertTextOnPage(
-          SendAndRequestFilesReceivedPage.filesRequestedTimelineDate,
-          SendAndRequestFilesReceivedPage.expectedFileRequestedDateTimeFourDaysAgo
+          NoInformationProvided_InitialThreadViewPage.filesRequestedTimelineDate,
+          NoInformationProvided_InitialThreadViewPage.expectedFileRequestedDateTimeFourDaysAgo
         )
 
         And("Files submission deadline instruction is displayed correctly with deadline date")
         assertTextOnPage(
-          SendAndRequestFilesReceivedPage.filesSubmissionDeadlineMessage,
-          "You must provide the following by " + SendAndRequestFilesReceivedPage.expectedFilesSubmissionDeadline
+          NoInformationProvided_InitialThreadViewPage.filesSubmissionDeadlineMessage,
+          "You must provide the following by " + NoInformationProvided_InitialThreadViewPage.expectedFilesSubmissionDeadline
         )
 
         And("Helper text block content is displayed correctly")
         assertTextOnPage(
-          SendAndRequestFilesReceivedPage.helperTextBoxMessage,
+          NoInformationProvided_InitialThreadViewPage.helperTextBoxMessage,
           "If you cannot provide any or all of the file(s) requested, press Reply and select the option which applies to you."
         )
 
         And("Bullet list of mandatory items are displayed exactly as requested by SDEC user")
-        getListOfBulletItems(SendAndRequestFilesReceivedPage.listOfBulletItems) mustBe Seq(
+        getListOfBulletItems(NoInformationProvided_InitialThreadViewPage.listOfBulletItems) mustBe Seq(
           "Payslip for June 2026",
           "Proof of address"
         )
 
         And("Messages are displayed exactly as entered by SDEC user")
         assertTextOnPage(
-          SendAndRequestFilesReceivedPage.message1BySDECUser,
+          NoInformationProvided_InitialThreadViewPage.message1BySDECUser,
           "Please provide your payslip for June 2026 and a proof of address."
         )
         assertTextOnPage(
-          SendAndRequestFilesReceivedPage.message2BySDECUser,
+          NoInformationProvided_InitialThreadViewPage.message2BySDECUser,
           "Proof of address can include a range of documents including a recent bank or building society statement, utility bill, Council Tax bill, mortgage statement, P45 or P60, benefit entitlement letter, pension or financial statement, bank account opening letter, or a driving licence showing their current address."
         )
 
         And("Guideline message displayed correctly")
         assertTextOnPage(
-          SendAndRequestFilesReceivedPage.guidelineMessage,
+          NoInformationProvided_InitialThreadViewPage.guidelineMessage,
           "Any document provided should clearly show your full name and current address."
         )
 
         And("Attachment section displays hyperlinks for the files uploaded by SDEC user")
-        assertTextOnPage(SendAndRequestFilesReceivedPage.linkForAttachment, "Proof of Address Guidance Sheet.docx")
+        assertTextOnPage(
+          NoInformationProvided_InitialThreadViewPage.linkForAttachment,
+          "Proof of Address Guidance Sheet.docx"
+        )
 
         And("reply button is enable for SDEC customer to click")
-        SendAndRequestFilesReceivedPage.replyButtonClickable()
-        SendAndRequestFilesReceivedPage.replyButtonClickable()
-        SendAndRequestFilesReceivedPage.replyButtonClickable()
+        NoInformationProvided_InitialThreadViewPage.replyButtonEnabled
+        NoInformationProvided_InitialThreadViewPage.clickReplyButton()
 
     }
   }
-  Feature("'Send And Request File' Journey for selection of 'No, I cannot provide any of the information' option") {
+  Feature(
+    "'Send And Request File' Journey for selection of reply option 'No, I cannot provide any of the information'"
+  ) {
 
     Scenario(
       "Positive Scenario: SDEC customer 'sends a reply' to SDEC user after reviewing the 'Check Your Answers' page for the selection of 'No, I cannot provide any of the information'",
@@ -126,42 +132,45 @@ class SendAndRequestFiles_NoFilesProvidedSpec extends BaseSpec with TableDrivenP
         "SDEC customer navigates to 'No files provided' page to view the details of the files requested by SDEC user"
       )
       assertOnPage(
-        CanNotProvideInformationPage.pageUrl,
-        CanNotProvideInformationPage.pageTitle
+        NoInformationProvided_NoFilesProvidedPage.pageUrl,
+        NoInformationProvided_NoFilesProvidedPage.pageTitle
       )
       assertTextOnPage(
-        CanNotProvideInformationPage.filesRequestedBanner,
+        NoInformationProvided_NoFilesProvidedPage.filesRequestedBanner,
         "HMRC asked for the following file(s):"
       )
-      getListOfBulletItems(CanNotProvideInformationPage.listOfBulletItems) mustBe Seq(
+      getListOfBulletItems(NoInformationProvided_NoFilesProvidedPage.listOfBulletItems) mustBe Seq(
         "Proof of address",
         "Completed lamp tax form"
       )
 
       And("SDEC customer entered a reason for being unable to provide requested files by SDEC user")
       enterText(
-        CanNotProvideInformationPage.messageTextBox,
+        NoInformationProvided_NoFilesProvidedPage.messageTextBox,
         "I have lost my documents and I am therefore unable to provide any of them"
       )
       clickContinueButton()
 
       When("SDEC customer navigates to 'Check your answers' page to review reply details")
-      assertOnPage(CheckYourAnswersForNoFilesProvidedPage.pageUrl, CheckYourAnswersForNoFilesProvidedPage.pageTitle)
-      assertTextOnPage(CheckYourAnswersForNoFilesProvidedPage.filesProvidedKey, "File(s) provided")
+      assertOnPage(
+        NoInformationProvided_CheckYourAnswersPage.pageUrl,
+        NoInformationProvided_CheckYourAnswersPage.pageTitle
+      )
+      assertTextOnPage(NoInformationProvided_CheckYourAnswersPage.filesProvidedKey, "File(s) provided")
       assertTextOnPage(
-        CheckYourAnswersForNoFilesProvidedPage.filesProvidedValue,
+        NoInformationProvided_CheckYourAnswersPage.filesProvidedValue,
         "No, I cannot provide any of the information"
       )
-      assertTextOnPage(CheckYourAnswersForNoFilesProvidedPage.messageToHMRCKey, "Your message to HMRC")
-      assertTextOnPage(CheckYourAnswersForNoFilesProvidedPage.messageToHMRCValue, "Example message")
+      assertTextOnPage(NoInformationProvided_CheckYourAnswersPage.messageToHMRCKey, "Your message to HMRC")
+      assertTextOnPage(NoInformationProvided_CheckYourAnswersPage.messageToHMRCValue, "Example message")
 
       Then("SDEC customer sends reply by selecting checkbox to confirm the submitted details are correct")
       assertTextOnPage(
-        CheckYourAnswersForNoFilesProvidedPage.declarationCheckBoxLabel,
+        NoInformationProvided_CheckYourAnswersPage.declarationCheckBoxLabel,
         "I agree the information I have sent is complete and correct to the best of my knowledge and belief."
       )
-      CheckYourAnswersForNoFilesProvidedPage.clickDeclarationCheckBox()
-      CheckYourAnswersForNoFilesProvidedPage.clickSendReplyButton()
+      NoInformationProvided_CheckYourAnswersPage.clickDeclarationCheckBox()
+      NoInformationProvided_CheckYourAnswersPage.clickSendReplyButton()
 
     }
 
@@ -181,8 +190,8 @@ class SendAndRequestFiles_NoFilesProvidedSpec extends BaseSpec with TableDrivenP
         "SDEC customer navigates to 'No files provided' page to view the details of the files requested by SDEC user"
       )
       assertOnPage(
-        CanNotProvideInformationPage.pageUrl,
-        CanNotProvideInformationPage.pageTitle
+        NoInformationProvided_NoFilesProvidedPage.pageUrl,
+        NoInformationProvided_NoFilesProvidedPage.pageTitle
       )
 
       When("SDEC customer clicks 'Continue' without entering a reason for being unable to provide requested files")
@@ -190,10 +199,10 @@ class SendAndRequestFiles_NoFilesProvidedSpec extends BaseSpec with TableDrivenP
 
       Then("System displays a validation error prompting the customer to enter a reason for not submitting files")
       assertTextOnPage(
-        CanNotProvideInformationPage.validationErrorTitle,
+        NoInformationProvided_NoFilesProvidedPage.validationErrorTitle,
         "There is a problem"
       )
-      CanNotProvideInformationPage.validationErrorOnMessage() mustBe "Enter a message"
+      NoInformationProvided_NoFilesProvidedPage.validationErrorOnMessage() mustBe "Enter a message"
 
     }
 
@@ -211,19 +220,22 @@ class SendAndRequestFiles_NoFilesProvidedSpec extends BaseSpec with TableDrivenP
 
       And("SDEC customer entered a reason for being unable to provide requested files by SDEC user")
       enterText(
-        CanNotProvideInformationPage.messageTextBox,
+        NoInformationProvided_NoFilesProvidedPage.messageTextBox,
         "I have lost my documents and am therefore unable to provide any of them"
       )
       clickContinueButton()
 
       And("SDEC customer navigates to 'Check your answers' page")
-      assertOnPage(CheckYourAnswersForNoFilesProvidedPage.pageUrl, CheckYourAnswersForNoFilesProvidedPage.pageTitle)
+      assertOnPage(
+        NoInformationProvided_CheckYourAnswersPage.pageUrl,
+        NoInformationProvided_CheckYourAnswersPage.pageTitle
+      )
 
       When("SDEC customer sends reply without accepting declaration")
-      CheckYourAnswersForNoFilesProvidedPage.clickSendReplyButton()
+      NoInformationProvided_CheckYourAnswersPage.clickSendReplyButton()
 
       Then("System displays a validation error prompting the user to accept the declaration")
-      CheckYourAnswersForNoFilesProvidedPage
+      NoInformationProvided_CheckYourAnswersPage
         .validationErrorOnDeclarationBox() mustBe "Select yes to make your declaration"
 
     }

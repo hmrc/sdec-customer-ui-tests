@@ -19,12 +19,12 @@ package uk.gov.hmrc.ui.specs
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, enterText}
-import uk.gov.hmrc.ui.pages.ThreadReferencePage.clickContinueButton
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, ThreadReferencePage}
+import uk.gov.hmrc.ui.pages.EnterThreadReferenceNumberPage.clickContinueButton
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, EnterThreadReferenceNumberPage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 
-class ThreadRefSpec extends BaseSpec with TableDrivenPropertyChecks {
+class EnterThreadReferenceNumberSpec extends BaseSpec with TableDrivenPropertyChecks {
 
   Feature("Thread Reference Page") {
 
@@ -35,10 +35,10 @@ class ThreadRefSpec extends BaseSpec with TableDrivenPropertyChecks {
           AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
           When("SDEC customer navigates to 'Enter the thread reference number' page")
-          assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
+          assertOnPage(EnterThreadReferenceNumberPage.pageUrl, EnterThreadReferenceNumberPage.pageTitle)
 
           Then("SDEC customer enters thread reference number on 'Enter the thread reference number' page")
-          enterText(ThreadReferencePage.threadReferenceTextFieldLocator, threadReferenceNumber)
+          enterText(EnterThreadReferenceNumberPage.threadReferenceTextFieldLocator, threadReferenceNumber)
           clickContinueButton()
       }
     }
@@ -49,14 +49,14 @@ class ThreadRefSpec extends BaseSpec with TableDrivenPropertyChecks {
         AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
         When("SDEC customer clicks Continue without entering a value")
-        ThreadReferencePage.clickContinueButton()
+        EnterThreadReferenceNumberPage.clickContinueButton()
 
         Then("System displays an error summary at the top of the page")
-        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
+        EnterThreadReferenceNumberPage.getErrorTitleText shouldBe "There is a problem"
 
         And("""System displays an error message "Enter the thread reference number"""")
-        ThreadReferencePage.getFirstErrorMessage shouldBe "Enter the thread reference number"
-        ThreadReferencePage.getSecondErrorMessage  should include("Enter the thread reference number")
+        EnterThreadReferenceNumberPage.getFirstErrorMessage shouldBe "Enter the thread reference number"
+        EnterThreadReferenceNumberPage.getSecondErrorMessage  should include("Enter the thread reference number")
       }
     }
 
@@ -66,21 +66,21 @@ class ThreadRefSpec extends BaseSpec with TableDrivenPropertyChecks {
         AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
         When("SDEC customer navigates to 'Enter the thread reference number' page")
-        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
+        assertOnPage(EnterThreadReferenceNumberPage.pageUrl, EnterThreadReferenceNumberPage.pageTitle)
 
         When("the user provides invalid format thread reference number and clicks Continue")
-        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD")
+        enterText(EnterThreadReferenceNumberPage.threadReferenceTextFieldLocator, "ABCD")
         clickContinueButton()
 
         Then("System displays an error summary at the top of the page")
-        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
+        EnterThreadReferenceNumberPage.getErrorTitleText shouldBe "There is a problem"
 
         And(
           "System displays the error message - Enter a valid thread reference number"
         )
-        ThreadReferencePage.getFirstErrorMessage shouldBe
+        EnterThreadReferenceNumberPage.getFirstErrorMessage shouldBe
           "Enter a valid thread reference number"
-        ThreadReferencePage.getSecondErrorMessage should include
+        EnterThreadReferenceNumberPage.getSecondErrorMessage should include
         "Enter a valid thread reference number"
       }
 
@@ -92,21 +92,21 @@ class ThreadRefSpec extends BaseSpec with TableDrivenPropertyChecks {
         AuthWizardPage.loginAsSdecCustomer(customerName, customerEmailId, customerNino)
 
         When("SDEC customer navigates to 'Enter the thread reference number' page")
-        assertOnPage(ThreadReferencePage.pageUrl, ThreadReferencePage.pageTitle)
+        assertOnPage(EnterThreadReferenceNumberPage.pageUrl, EnterThreadReferenceNumberPage.pageTitle)
 
         When("the user provides invalid format thread reference number and clicks Continue")
-        enterText(ThreadReferencePage.threadReferenceTextFieldLocator, "ABCD$%&cv")
+        enterText(EnterThreadReferenceNumberPage.threadReferenceTextFieldLocator, "ABCD$%&cv")
         clickContinueButton()
 
         Then("System displays an error summary at the top of the page")
-        ThreadReferencePage.getErrorTitleText shouldBe "There is a problem"
+        EnterThreadReferenceNumberPage.getErrorTitleText shouldBe "There is a problem"
 
         And(
           "System displays the error message - Enter a valid thread reference number"
         )
-        ThreadReferencePage.getFirstErrorMessage shouldBe
+        EnterThreadReferenceNumberPage.getFirstErrorMessage shouldBe
           "Enter a valid thread reference number"
-        ThreadReferencePage.getSecondErrorMessage should include
+        EnterThreadReferenceNumberPage.getSecondErrorMessage should include
         "Enter a valid thread reference number"
       }
 
