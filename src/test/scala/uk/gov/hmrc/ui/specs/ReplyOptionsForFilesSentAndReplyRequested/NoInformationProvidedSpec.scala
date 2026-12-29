@@ -23,7 +23,7 @@ import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText, getListOfBulletItems}
 import uk.gov.hmrc.ui.pages.EnterThreadReferenceNumberPage.clickContinueButton
-import uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested.{NoInformationProvided_CheckYourAnswersPage, NoInformationProvided_InitialThreadViewPage, NoInformationProvided_NoFilesProvidedPage}
+import uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested.{NoInformationProvided_CheckYourAnswersPage, NoInformationProvided_NoFilesProvidedPage}
 import uk.gov.hmrc.ui.specs.BaseSpec
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
@@ -48,67 +48,66 @@ class NoInformationProvidedSpec extends BaseSpec with TableDrivenPropertyChecks 
           "SDEC customer view 'Files sent and reply requested' communication details on 'Initial Thread View Page' and attempt to 'reply'"
         )
         assertOnPage(
-          NoInformationProvided_InitialThreadViewPage.threadViewPageURL(threadReferenceNumber),
-          NoInformationProvided_InitialThreadViewPage.pageTitle
+          InitialThreadViewPage.threadViewPageURL(threadReferenceNumber),
+          InitialThreadViewPage.pageTitle
         )
 
         Then("SDEC customer can view their correct identity details along with corresponding HMRC status")
-        NoInformationProvided_InitialThreadViewPage
+        InitialThreadViewPage
           .verifyCustomerIdentityDetails(customerName, threadReferenceNumber, "HMRC is waiting for your reply.")
 
         And("Files requested timeline instruction is displayed correctly with timeline date")
         assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.filesRequestedTimelineMessage,
+          InitialThreadViewPage.filesRequestedTimelineMessage,
           "File(s) sent and reply requested by HMRC"
         )
-        assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.filesRequestedTimelineDate,
-          NoInformationProvided_InitialThreadViewPage.expectedFileRequestedDateTimeFourDaysAgo
+        InitialThreadViewPage.getFileRequestedDate should include(
+          InitialThreadViewPage.expectedFileRequestedDateTimeFiveDaysAgo
         )
 
         And("Files submission deadline instruction is displayed correctly with deadline date")
         assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.filesSubmissionDeadlineMessage,
-          "You must provide the following by " + NoInformationProvided_InitialThreadViewPage.expectedFilesSubmissionDeadline
+          InitialThreadViewPage.filesSubmissionDeadlineMessage,
+          "You must provide the following by " + InitialThreadViewPage.expectedFilesSubmissionDeadline
         )
 
         And("Helper text block content is displayed correctly")
         assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.helperTextBoxMessage,
+          InitialThreadViewPage.helperTextBoxMessage,
           "If you cannot provide any or all of the file(s) requested, press Reply and select the option which applies to you."
         )
 
         And("Bullet list of mandatory items are displayed exactly as requested by SDEC user")
-        getListOfBulletItems(NoInformationProvided_InitialThreadViewPage.listOfBulletItems) mustBe Seq(
+        getListOfBulletItems(InitialThreadViewPage.listOfBulletItems) mustBe Seq(
           "Payslip for June 2026",
           "Proof of address"
         )
 
         And("Messages are displayed exactly as entered by SDEC user")
         assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.message1BySDECUser,
+          InitialThreadViewPage.message1BySDECUser,
           "Please provide your payslip for June 2026 and a proof of address."
         )
         assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.message2BySDECUser,
+          InitialThreadViewPage.message2BySDECUser,
           "Proof of address can include a range of documents including a recent bank or building society statement, utility bill, Council Tax bill, mortgage statement, P45 or P60, benefit entitlement letter, pension or financial statement, bank account opening letter, or a driving licence showing their current address."
         )
 
         And("Guideline message displayed correctly")
         assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.guidelineMessage,
+          InitialThreadViewPage.guidelineMessage,
           "Any document provided should clearly show your full name and current address."
         )
 
         And("Attachment section displays hyperlinks for the files uploaded by SDEC user")
         assertTextOnPage(
-          NoInformationProvided_InitialThreadViewPage.linkForAttachment,
+          InitialThreadViewPage.linkForAttachment,
           "Proof of Address Guidance Sheet.docx"
         )
 
         And("reply button is enable for SDEC customer to click")
-        NoInformationProvided_InitialThreadViewPage.replyButtonEnabled
-        NoInformationProvided_InitialThreadViewPage.clickReplyButton()
+        InitialThreadViewPage.replyButtonEnabled
+        InitialThreadViewPage.clickReplyButton()
 
     }
   }

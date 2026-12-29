@@ -21,8 +21,7 @@ import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.prop.TableDrivenPropertyChecks
 import uk.gov.hmrc.ui.pages.AuthWizardPage.{assertOnPage, assertTextOnPage, enterText}
 import uk.gov.hmrc.ui.pages.EnterThreadReferenceNumberPage.clickContinueButton
-import uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested.NoInformationProvided_InitialThreadViewPage
-import uk.gov.hmrc.ui.pages.{AuthWizardPage, EnterThreadReferenceNumberPage, ReplyOptionsPage}
+import uk.gov.hmrc.ui.pages.{AuthWizardPage, EnterThreadReferenceNumberPage, InitialThreadViewPage, ReplyOptionsPage}
 import uk.gov.hmrc.ui.specs.tags.AcceptanceTests
 import uk.gov.hmrc.ui.testData.SdecCustomerLoginData
 
@@ -44,10 +43,10 @@ class ReplyOptionsSpec extends BaseSpec with TableDrivenPropertyChecks {
 
         And("SDEC customer view communication details on 'Thread Details Page' and attempt to 'reply'")
         assertOnPage(
-          NoInformationProvided_InitialThreadViewPage.threadViewPageURL(threadReferenceNumber),
-          NoInformationProvided_InitialThreadViewPage.pageTitle
+          InitialThreadViewPage.threadViewPageURL(threadReferenceNumber),
+          InitialThreadViewPage.pageTitle
         )
-        NoInformationProvided_InitialThreadViewPage.clickReplyButton()
+        InitialThreadViewPage.clickReplyButton()
 
     }
   }

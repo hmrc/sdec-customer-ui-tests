@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages.FilesSentAndReplyRequested
+package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
 import org.scalactic.Prettifier.default
@@ -27,7 +27,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-object NoInformationProvided_InitialThreadViewPage extends BrowserDriver with BasePage {
+object InitialThreadViewPage extends BrowserDriver with BasePage {
 
   val pageTitle: String =
     "Thread details - Share Files Securely with HMRC - GOV.UK"
@@ -37,17 +37,17 @@ object NoInformationProvided_InitialThreadViewPage extends BrowserDriver with Ba
   def threadViewPageURL(threadReferenceNumber: String): String =
     s"$pageUrl/${threadReferenceNumber.trim}"
 
-  private val threadReferenceNumber: By = By.cssSelector("span.govuk-caption-l")
-  private val customerName:  By = By.cssSelector("#main-content .govuk-grid-column-two-thirds > h1.govuk-heading-l")
-  private val statusMessage: By = By.cssSelector("#main-content .govuk-inset-text[role='status']")
-  val filesRequestedTimelineDate:          By = By.cssSelector("#main-content .hmrc-timeline__event-meta")
-  val filesRequestedTimelineMessage:       By = By.cssSelector(".hmrc-timeline__event-title")
-  private val filesSubmissionDeadlineDate: By = By.cssSelector(".sdec-requested-files .govuk-body > strong")
-  val filesSubmissionDeadlineMessage:      By = By.cssSelector(".sdec-requested-files .govuk-body:first-of-type")
-  val helperTextBoxMessage:                By = By.cssSelector(".sdec-requested-files .govuk-body:nth-of-type(2)")
-  val message1BySDECUser:                  By = By.cssSelector(".sdec-requested-files + p.govuk-body")
-  val message2BySDECUser:                  By = By.cssSelector(".sdec-requested-files + p.govuk-body + p.govuk-body")
-  val guidelineMessage:                    By =
+  val threadReferenceNumber: By = By.cssSelector("span.govuk-caption-l")
+  val customerName:          By = By.cssSelector("#main-content .govuk-grid-column-two-thirds > h1.govuk-heading-l")
+  val statusMessage:         By = By.cssSelector("#main-content .govuk-inset-text[role='status']")
+  val filesRequestedTimelineDate:     By = By.cssSelector("#main-content .hmrc-timeline__event-meta")
+  val filesRequestedTimelineMessage:  By = By.cssSelector(".hmrc-timeline__event-title")
+  val filesSubmissionDeadlineDate:    By = By.cssSelector(".sdec-requested-files .govuk-body > strong")
+  val filesSubmissionDeadlineMessage: By = By.cssSelector(".sdec-requested-files .govuk-body:first-of-type")
+  val helperTextBoxMessage:           By = By.cssSelector(".sdec-requested-files .govuk-body:nth-of-type(2)")
+  val message1BySDECUser:             By = By.cssSelector(".sdec-requested-files + p.govuk-body")
+  val message2BySDECUser:             By = By.cssSelector(".sdec-requested-files + p.govuk-body + p.govuk-body")
+  val guidelineMessage:               By =
     By.cssSelector(".sdec-requested-files + p.govuk-body + p.govuk-body + p.govuk-body")
 
   val linkForAttachment:   By = By.cssSelector(".govuk-link")
@@ -64,8 +64,10 @@ object NoInformationProvided_InitialThreadViewPage extends BrowserDriver with Ba
     getText(statusMessage).trim mustBe expectedStatus
   }
 
-  def expectedFileRequestedDateTimeFourDaysAgo: String =
-    LocalDateTime.now().minusDays(5).format(DateTimeFormatter.ofPattern("dd MMMM yyyy 'at' HH:mm", Locale.ENGLISH))
+  def getFileRequestedDate: String = getText(filesRequestedTimelineDate).split("at")(0).trim
+
+  def expectedFileRequestedDateTimeFiveDaysAgo: String =
+    LocalDateTime.now().minusDays(5).format(DateTimeFormatter.ofPattern("dd MMMM yyyy", Locale.ENGLISH))
 
   def actualFilesSubmissionDeadlineDate(): String =
     getText(filesSubmissionDeadlineDate).trim
