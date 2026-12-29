@@ -111,7 +111,7 @@ class SomeInformationProvidedSpec extends BaseSpec with TableDrivenPropertyCheck
   }
 
   Feature(
-    "'Send And Request File' Journey for selection of reply option 'No, I can only provide some of the information'"
+    "'File(s) sent and reply requested' Journey for selection of reply option 'No, I can only provide some of the information'"
   ) {
 
     Scenario(

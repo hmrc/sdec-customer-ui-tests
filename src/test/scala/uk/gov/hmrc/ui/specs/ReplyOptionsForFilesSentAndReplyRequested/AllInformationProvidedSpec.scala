@@ -111,7 +111,7 @@ class AllInformationProvidedSpec extends BaseSpec with TableDrivenPropertyChecks
   }
 
   Feature(
-    "'Send And Request File' Journey for selection of reply option 'Yes, I can provide all the information'"
+    "'File(s) sent and reply requested' Journey for selection of reply option 'Yes, I can provide all the information'"
   ) {
 
     Scenario(

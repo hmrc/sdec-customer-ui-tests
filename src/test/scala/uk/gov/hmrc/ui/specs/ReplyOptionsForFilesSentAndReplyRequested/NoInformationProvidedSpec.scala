@@ -112,7 +112,7 @@ class NoInformationProvidedSpec extends BaseSpec with TableDrivenPropertyChecks 
     }
   }
   Feature(
-    "'Send And Request File' Journey for selection of reply option 'No, I cannot provide any of the information'"
+    "'File(s) sent and reply requested' Journey for selection of reply option 'No, I cannot provide any of the information'"
   ) {
 
     Scenario(
